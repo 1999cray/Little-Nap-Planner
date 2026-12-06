@@ -1,2 +1,2 @@
-# Little Nap Planner v7
-Replace index.html and sw.js at the repository root; README.md is optional. Existing icons and manifest remain unchanged. Progressive wake windows are opt-in and saved locally. Typical morning and bedtime goal anchor the preference; gradual, shorter-for-longer and longer-sooner curves are available. All v6 scheduling constraints remain unchanged. Reopen online after deployment.
+# Little Nap Planner v8
+Replace index.html and sw.js in the existing GitHub Pages repository. Icons and manifest are unchanged. Tracking is opt-in and local to each phone. Enter first wake-up, record nap start/end, edit/delete or add completed naps, undo the last tracking action, and archive days. Tracking currently supports same-calendar-day naps; overnight naps are not supported. Previous days are retained locally (up to 365 entries). Planning-only mode remains available. No synchronization.
