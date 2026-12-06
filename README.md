@@ -10,3 +10,5 @@ Replace only `index.html` and `sw.js` in the root of your existing GitHub Pages 
 - Upgraded the service-worker cache to v5.
 
 After GitHub Pages deploys, open the hosted site online once on each device and relaunch the installed app to receive the update. Saved settings remain local.
+
+Version 6: fixed-nap wake-window exceptions up to 30 minutes before or immediately after fixed naps; final wake window remains strict. Replace index.html and sw.js.
