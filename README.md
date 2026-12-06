@@ -1,2 +1,2 @@
-# Little Nap Planner v10
-Replace index.html and sw.js in the existing GitHub Pages root. Keep manifest and icons. Existing local storage keys are retained. Tracking is always enabled; enter the actual first wake-up each day. The planner excludes elapsed future nap starts and refreshes each minute. Nap duration tolerance uses a common planned duration for remaining naps. No phone synchronization.
+# Little Nap Planner v11
+Replace index.html and sw.js in the existing GitHub Pages root. Keep manifest and icons. Existing local storage keys are retained. Normalized progression targets distribute the remaining awake budget for each feasible nap count. Exact-bedtime optimization allows independent nap durations within tolerance. Earlier/later candidates are discovered using the legacy common-duration search and then refined with the new optimizer. No phone synchronization. Browser and device testing pending.

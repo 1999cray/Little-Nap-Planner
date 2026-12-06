@@ -74,33 +74,58 @@ function wakePreference(min,max,profile){
  const exponent=profile.curve==='slow'?2:profile.curve==='fast'?0.5:1;
  return t=>min+(max-min)*Math.pow(Math.max(0,Math.min(1,(t-profile.morning)/Math.max(1,profile.goal-max-profile.morning))),exponent);
 }
-function solve(w,bed,min,max,nl,fixed,relax=0,profile=null){
- const preferred=wakePreference(min,max,profile), scale=Math.max(1,(max-min)/2),memo=new Map();
- function walk(t,i){
-  const key=t+'|'+i;if(memo.has(key))return memo.get(key);
-  let best=null;
-  const final=bed-t;
-  if(i===fixed.length&&bed>=current()&&final>=min&&final<=max) best={score:Math.pow((final-preferred(t))/scale,2),events:[]};
-  const recovery=i>0&&t===fixed[i-1].start+nl;
-  const lo=Math.max(current(),t+(recovery?Math.max(15,min-relax):min)),hi=Math.min(t+max+(recovery?relax:0),bed-nl);
-  if(lo<=hi || (fixed[i]&&relax)){
-   const next=fixed[i];
-   const evaluate=(start,isFixed)=>{
-    const end=start+nl;
-    if(next && !isFixed && end>next.start)return;
-    if(isFixed && i+1<fixed.length && end>fixed[i+1].start)return;
-    const tail=walk(end,i+(isFixed?1:0));if(!tail)return;
-    const cost=1000*Math.max(0,min-(start-t),start-t-max)+Math.pow(((start-t)-preferred(t))/scale,2)+0.08+tail.score;
-    if(!best||cost<best.score)best={score:cost,events:[{start,end,fixed:isFixed},...tail.events]};
-   };
-   // Each optional nap must finish before the next required fixed nap.
-   const optionalHi=next?Math.min(hi,next.start-1-nl):hi;
-   for(let start=lo;start<=optionalHi;start++)evaluate(start,false);
-   if(next&&next.start>=current()&&next.start>=t+Math.max(15,min-relax)&&next.start<=Math.min(t+max+relax,bed-nl))evaluate(next.start,true);
+// Normalize the curve to the available awake budget for each candidate nap count.
+function normalizedTargets(w,bed,min,max,target,count,profile){
+ const n=count+1, avg=(bed-w-count*target)/n;
+ if(!profile)return Array(n).fill(Math.max(min,Math.min(max,avg)));
+ const exponent=profile.curve==='slow'?2:profile.curve==='fast'?0.5:1;
+ const span=Math.max(1,profile.goal-profile.morning);
+ const a=Math.max(0,Math.min(1,(w-profile.morning)/span));
+ const raw=Array.from({length:n},(_,i)=>min+(max-min)*Math.pow(a+(1-a)*(n===1?1:i/(n-1)),exponent));
+ let lo=-1000,hi=1000;
+ for(let k=0;k<40;k++){const mid=(lo+hi)/2;const sum=raw.reduce((s,x)=>s+Math.max(min,Math.min(max,x+mid)),0);if(sum<avg*n)lo=mid;else hi=mid;}
+ return raw.map(x=>Math.max(min,Math.min(max,x+(lo+hi)/2)));
+}
+function optimize(w,bed,min,max,target,flex,fixed,relax=0,profile=null,onlyCount=null){
+ const now=current(), low=Math.max(10,target-flex), high=Math.min(300,target+flex), scale=Math.max(1,(max-min)/2);
+ let answer=null;
+ const maxCount=Math.floor((bed-w-min)/(Math.max(15,min-relax)+low));
+ for(let count=fixed.length;count<=maxCount;count++){
+  if(onlyCount!==null&&count!==onlyCount)continue;
+  if(bed-w>(count+1)*max+count*high+2*fixed.length*relax||bed-w<(count+1)*min+count*low-2*fixed.length*relax)continue;
+  const prefs=normalizedTargets(w,bed,min,max,target,count,profile), memo=new Map();
+  function walk(t,i,k,recovery){
+   const key=[t,i,k,recovery?1:0].join('|');if(memo.has(key))return memo.get(key);
+   const remaining=count-k, available=bed-t;
+   if(remaining<fixed.length-i||available<(remaining+1)*min+remaining*low-(2*(fixed.length-i)+(recovery?1:0))*relax||available>(remaining+1)*max+remaining*high+(2*(fixed.length-i)+(recovery?1:0))*relax)return null;
+   let best=null;
+   const costWake=x=>Math.pow((x-prefs[k])/scale,2);
+   if(k===count){if(i===fixed.length&&bed>=now&&available>=min&&available<=max)best={score:costWake(available),events:[]};}
+   else{
+    const next=fixed[i];
+    const lo=Math.max(now,t+Math.max(15,min-(recovery?relax:0))),hi=Math.min(t+max+(recovery?relax:0),bed-low-min,next?next.start-1:Infinity);
+    function attempt(start,isFixed){
+     const gap=start-t;
+     for(let len=low;len<=high;len++){
+      const end=start+len, following=fixed[i+(isFixed?1:0)];
+      if(end>bed-min||(following&&end>=following.start))continue;
+      const tail=walk(end,i+(isFixed?1:0),k+1,isFixed);if(!tail)continue;
+      const score=tail.score+costWake(gap)+1000*Math.max(0,min-gap,gap-max)+2*Math.pow((len-target)/Math.max(1,flex),2);
+      if(!best||score<best.score-1e-10)best={score,events:[{start,end,fixed:isFixed},...tail.events]};
+     }
+    }
+    for(let start=lo;start<=hi;start++)attempt(start,false);
+    if(next&&next.start>=now&&next.start-t>=Math.max(15,min-relax)&&next.start-t<=max+relax)attempt(next.start,true);
+   }
+   memo.set(key,best);return best;
   }
-  memo.set(key,best);return best;
+  const candidate=walk(w,0,0,false);if(!candidate)continue;
+  // Prefer a budget near the midpoint across counts, rather than rewarding flat clipped curves.
+  const awake=bed-w-candidate.events.reduce((s,e)=>s+e.end-e.start,0), avg=awake/(count+1);
+  const rank=candidate.score/(count+1)+Math.pow((avg-(min+max)/2)/scale,2)+0.02*count;
+  if(!answer||rank<answer.rank)answer={...candidate,rank,len:target};
  }
- return walk(w,0);
+ return answer;
 }
 // When the target bedtime is infeasible, compare two different nap cycles:
 // earlier bedtime following fewer naps versus later bedtime following an extra nap.
@@ -181,11 +206,11 @@ function renderSchedule(w,goal,bed,answer,mn,mx,nl,mode,options=null){
  $('timeline').replaceChildren();$('warnings').replaceChildren();
  const events=answer.events;
  let actualPrev=tracker.first;tracker.naps.forEach((n,i)=>{row(n.start,`Nap ${i+1} · Actual`,`${rng(n.start,n.end)} · ${n.end-n.start} min nap · ${n.start-actualPrev} min awake`);actualPrev=n.end;});let prev=w; $('bedStatus').textContent=mode==='goal'?'On track · '+fmt(bed):'Adjusted · '+fmt(bed);
- events.forEach((e,i)=>{if(e.start-prev<mn||e.start-prev>mx)warn(`Nap ${i+1}: ${e.start-prev}-minute wake window outside target (${mn}–${mx}); fixed-nap exception.`);row(e.start,`Nap ${i+1+(tracker.enabled?tracker.naps.length:0)}`,`${rng(e.start,e.end)} · ${answer.len}-minute nap · ${e.start-prev}-minute wake window`,e.fixed?'fixed':'suggested');prev=e.end});
+ events.forEach((e,i)=>{if(e.start-prev<mn||e.start-prev>mx)warn(`Nap ${i+1}: ${e.start-prev}-minute wake window outside target (${mn}–${mx}); fixed-nap exception.`);row(e.start,`Nap ${i+1+(tracker.enabled?tracker.naps.length:0)}`,`${rng(e.start,e.end)} · ${e.end-e.start}-minute nap · ${e.start-prev}-minute wake window`,e.fixed?'fixed':'suggested');prev=e.end});
  const final=bed-prev;
  row(bed,mode==='goal'?'Bedtime goal':'Adjusted bedtime',`Final wake window: ${final} minutes (within ${mn}–${mx} minutes)`);
  $('nextLabel').textContent=events.length?'Next planned nap':'Next event';$('next').textContent=events.length?rng(events[0].start,events[0].end):`Bedtime: ${fmt(bed)}`;
- $('nextdetail').textContent=events.length?`${events[0].fixed?'Mandatory':'Suggested'} nap · ${answer.len} minutes · wake window ${events[0].start-w} minutes`:`Final wake window: ${final} minutes (valid)`;
+ $('nextdetail').textContent=events.length?`${events[0].fixed?'Mandatory':'Suggested'} nap · ${events[0].end-events[0].start} minutes · wake window ${events[0].start-w} minutes`:`Final wake window: ${final} minutes (valid)`;
  if($('progressive').checked&&events.length&&new Set([...events.map((e,i)=>e.start-(i?events[i-1].end:w)),final]).size===1)warn('The selected bedtime and nap constraints require equal remaining wake windows.');draw(w,bed,events,goal,options,mode);
 }
 function showAlternatives(options,w,goal,mn,mx,nl){
@@ -203,7 +228,7 @@ function showAlternatives(options,w,goal,mn,mx,nl){
   const heading=document.createElement('div');heading.className='eyebrow';heading.textContent=kind==='early'?'Early bedtime':'Late bedtime';card.append(heading);
   const time=document.createElement('div');time.className='big';time.textContent=entry?fmt(entry.bed):'Unavailable';card.append(time);
   const detail=document.createElement('div');detail.className='small';
-  detail.textContent=entry?`${Math.abs(entry.bed-goal)} min ${kind==='early'?'earlier':'later'} · ${entry.events.length} nap${entry.events.length===1?'':'s'} · ${entry.len} min/nap`:'No valid option';card.append(detail);
+  detail.textContent=entry?`${Math.abs(entry.bed-goal)} min ${kind==='early'?'earlier':'later'} · ${entry.events.length} nap${entry.events.length===1?'':'s'} · ${entry.events.length?Math.round(entry.events.reduce((s,e)=>s+e.end-e.start,0)/entry.events.length):0} min/nap avg`:'No valid option';card.append(detail);
   if(entry)card.addEventListener('click',()=>select(kind));
   root.append(card);
  }
@@ -237,15 +262,12 @@ function plan(){
  let answer=null,rank=Infinity;
  const recoveryLimit=fixed.length?30:0;
  for(const relax of [...new Set([0,recoveryLimit])]){
- for(let len=Math.max(10,nl-flex);len<=Math.min(300,nl+flex);len++){
-  const candidate=solve(w,bed,mn,mx,len,fixed,relax,profile);if(!candidate)continue;
-  const score=candidate.score+Math.pow((len-nl)/Math.max(1,flex),2)*(profile?0.25:2);
-  if(score<rank){rank=score;answer={...candidate,len}}
- }
+ answer=optimize(w,bed,mn,mx,nl,flex,fixed,relax,profile);
  if(answer){renderSchedule(w,bed,bed,answer,mn,mx,nl,'goal');save();return}
  }
  $('next').textContent='Finding nearest bedtimes…';$('nextdetail').textContent='Target bedtime is not feasible with your current constraints.';
  const options=findAlternatives(w,bed,mn,mx,nl,flex,fixed,recoveryLimit,profile);
+ for(const kind of ['early','late']){const e=options[kind];if(e){const refined=optimize(w,e.bed,mn,mx,nl,flex,fixed,recoveryLimit,profile,e.events.length);if(refined)options[kind]={...e,...refined};}}
  if(options.early||options.late){showAlternatives(options,w,bed,mn,mx,nl)}
  else{
   $('next').textContent='No valid schedule found';$('nextdetail').textContent='No earlier or later bedtime within 24 hours of the last wake-up can meet all the constraints.';
