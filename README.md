@@ -1,2 +1,2 @@
-# Little Nap Planner v8
-Replace index.html and sw.js in the existing GitHub Pages repository. Icons and manifest are unchanged. Tracking is opt-in and local to each phone. Enter first wake-up, record nap start/end, edit/delete or add completed naps, undo the last tracking action, and archive days. Tracking currently supports same-calendar-day naps; overnight naps are not supported. Previous days are retained locally (up to 365 entries). Planning-only mode remains available. No synchronization.
+# Little Nap Planner v9
+Replace index.html and sw.js in the GitHub Pages root. Existing manifest, icons, local settings and v8 tracking history are retained. New installations default to tracking; existing mode preference is preserved. Settings and corrections are collapsible. The first wake-up is entered once per day; subsequent wake times derive from recorded naps. Planning-only mode remains available. No synchronization. Same-day nap tracking only.
