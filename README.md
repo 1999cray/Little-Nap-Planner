@@ -1,2 +1,5 @@
 # Little Nap Planner v11
 Replace index.html and sw.js in the existing GitHub Pages root. Keep manifest and icons. Existing local storage keys are retained. Normalized progression targets distribute the remaining awake budget for each feasible nap count. Exact-bedtime optimization allows independent nap durations within tolerance. Earlier/later candidates are discovered using the legacy common-duration search and then refined with the new optimizer. No phone synchronization. Browser and device testing pending.
+
+## v12 — Local daily rollover
+Daily records use the device's local calendar date. Completed naps include dated ISO timestamps; older records are migrated from their recorded date and minute values. On a new day the app archives the prior day (up to 365 records), clears first wake-up, fixed naps and undo, and retains scheduling preferences. An unfinished nap is archived as unfinished rather than inventing an end time. Data remains in localStorage; no analytics, account or sharing endpoint is added. GitHub Pages may log ordinary hosting requests. Clearing browser storage removes records.
