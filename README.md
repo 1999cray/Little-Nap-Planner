@@ -1,5 +1,12 @@
-# Little Nap Planner v11
-Replace index.html and sw.js in the existing GitHub Pages root. Keep manifest and icons. Existing local storage keys are retained. Normalized progression targets distribute the remaining awake budget for each feasible nap count. Exact-bedtime optimization allows independent nap durations within tolerance. Earlier/later candidates are discovered using the legacy common-duration search and then refined with the new optimizer. No phone synchronization. Browser and device testing pending.
+# Little Nap Planner v5 — update only
 
-## v12 — Local daily rollover
-Daily records use the device's local calendar date. Completed naps include dated ISO timestamps; older records are migrated from their recorded date and minute values. On a new day the app archives the prior day (up to 365 records), clears first wake-up, fixed naps and undo, and retains scheduling preferences. An unfinished nap is archived as unfinished rather than inventing an end time. Data remains in localStorage; no analytics, account or sharing endpoint is added. GitHub Pages may log ordinary hosting requests. Clearing browser storage removes records.
+Replace only `index.html` and `sw.js` in the root of your existing GitHub Pages repository. Commit to `main`. Do not replace `icons/` or `manifest.webmanifest`.
+
+## Changes
+- Exact bedtime goal remains first priority when a valid schedule exists.
+- Otherwise, early and late bedtime options appear as compact side-by-side selector buttons, including on small phones.
+- Only the selected option's naps, timeline, and schedule details appear. The timeline has three colored bedtime markers on the same scale.
+- Removed redundant bedtime explanation and nap-length-adjustment notices for changes within the allowed flexibility. Genuine errors and infeasible-schedule notices remain.
+- Upgraded the service-worker cache to v5.
+
+After GitHub Pages deploys, open the hosted site online once on each device and relaunch the installed app to receive the update. Saved settings remain local.

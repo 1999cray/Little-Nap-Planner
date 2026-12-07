@@ -1,42 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#203b46"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Nap Planner"><meta name="description" content="An offline nap planner with flexible wake windows, mandatory naps, and a visual timeline."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"><title>Little Nap Planner</title><style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f7f6;color:#203b46}*{box-sizing:border-box}body{margin:0}.wrap{max-width:680px;margin:auto;padding:23px 16px 55px}header{margin-bottom:20px}h1{margin:0 0 5px;font-size:1.8rem}.muted{color:#62757c;font-size:.91rem;line-height:1.5;margin:0}.card{background:#fff;border:1px solid #dce6e5;border-radius:18px;box-shadow:0 5px 19px #1834400a;padding:18px;margin-bottom:14px}h2{font-size:1.1rem;margin:0 0 14px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label,.field .lbl{display:block;font-size:.85rem;font-weight:650;margin-bottom:7px}.field input{width:100%;min-width:0;height:45px;padding:8px;border:1px solid #cbd9d9;background:#fff;border-radius:9px;font-size:1rem;color:#203b46}.field input:focus{outline:3px solid #b9e5dd;border-color:#358174}.wide{grid-column:1/-1}.small{font-size:.8rem;color:#61747a;margin:5px 0;line-height:1.45}.actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}button{border:0;border-radius:11px;background:#246e69;color:#fff;padding:12px 15px;font-size:.92rem;font-weight:700;cursor:pointer}button.secondary{background:#e8f1ef;color:#205c59}button.remove{padding:9px 12px;background:#f7eeee;color:#944e4e}button:active{transform:scale(.99)}.fixed-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:9px}.fixed-row label{display:block;font-size:.8rem;font-weight:600;margin-bottom:5px}.fixed-row input{width:100%;height:43px;font-size:1rem;border-radius:9px;border:1px solid #cbd9d9;padding:8px;color:#203b46;background:#fff}.highlight{background:#eaf6f2;border:1px solid #cce9dd;border-radius:14px;padding:15px;margin-bottom:15px}.eyebrow{font-size:.77rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#457b72}.big{font-size:1.65rem;font-weight:800;line-height:1.3;margin:3px 0}.sub{font-size:.9rem;color:#496c69}.warning{background:#fff5e5;border:1px solid #f3dbb2;border-radius:11px;padding:11px 13px;font-size:.85rem;color:#80551a;margin:9px 0}.error{color:#a12d28;font-size:.9rem}.timeline{list-style:none;padding:0;margin:8px 0 0}.timeline li{display:grid;grid-template-columns:78px 1fr;gap:10px;border-top:1px solid #e8eeee;padding:11px 0}.timeline li:first-child{border:0}.timeline strong{display:block}.time{font-size:.88rem;font-weight:750;color:#246e69;padding-top:2px}.pill{display:inline-block;border-radius:20px;padding:2px 8px;font-size:.73rem;font-weight:650;background:#eaf1f1;color:#45676b;margin-top:5px}.pill.fixed{background:#fff0d8;color:#865d18}.footer{font-size:.8rem;color:#6a7b7d;text-align:center;padding:8px 15px}.axis{display:flex;justify-content:space-between;margin:7px 0;color:#61747a;font-size:.75rem}.track{height:55px;border:1px solid #dce6e5;border-radius:9px;position:relative;background:#e8f1ef;overflow:hidden}.segment{position:absolute;top:0;height:100%;border-left:1px solid #fff8}.segment.nap{background:#72b6a4}.segment.fixed{background:#d8a958}.segment.wake{background:#dcebe7}.tracklabel{position:absolute;top:16px;left:0;width:100%;text-align:center;font-size:.73rem;font-weight:750;color:#183e3d;white-space:nowrap;overflow:hidden}.ticks{display:flex;justify-content:space-between;margin:6px 0 10px;font-size:.72rem;color:#657880}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:#52666b;margin-top:11px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}.schedule-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.alternatives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}.alternative{border:1px solid #cbded9;border-radius:13px;padding:13px;background:#f8fbfa}.alternative .big{font-size:1.4rem}.alternative button{width:100%;margin-top:10px}.alternative.chosen{border:2px solid #246e69;background:#eaf6f2}.alternative.unavailable{opacity:.72;background:#f4f6f6}.alternatives[hidden]{display:none!important}.alternative{display:block;text-align:left;width:100%;color:#203b46;cursor:pointer;font-family:inherit}.alternative .eyebrow{font-size:.7rem}.alternative .big{font-size:1.22rem}.alternative .small{font-size:.76rem;line-height:1.4}.alternative.chosen{box-shadow:0 0 0 1px #246e69 inset}.alternative:focus-visible{outline:3px solid #73bbaa;outline-offset:2px}.alternative.unavailable{cursor:default}.alternate-title{font-size:.82rem;font-weight:700;margin-top:12px}.alternative .small{margin-bottom:0}@media(max-width:380px){.alternative{padding:9px}.alternative .big{font-size:1.08rem}.alternative .small{font-size:.7rem}}#fixedList:empty::after{content:'No mandatory naps added';display:block;color:#62757c;font-size:.85rem;padding:8px 0 10px}@media(max-width:355px){.fields{grid-template-columns:1fr}.wide{grid-column:1/-1}.timeline li{grid-template-columns:72px 1fr}}
-.comparison-note{font-size:.79rem;color:#52666b;margin:8px 0 2px;line-height:1.5}.compare-row{margin:9px 0 14px}.compare-row.active .compare-track{outline:2px solid #246e69;outline-offset:2px}.compare-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:.79rem;font-weight:700}.compare-heading .selected-tag{font-weight:500;color:#246e69}.compare-track{height:54px;border:1px solid #dce6e5;border-radius:8px;position:relative;background:#dcebe7;overflow:visible}.compare-track .segment{overflow:hidden;border-radius:0}.compare-track .segment:first-child{border-radius:7px 0 0 7px}.compare-track .segment:last-of-type{border-radius:0 7px 7px 0}.marker{position:absolute;top:-3px;bottom:-3px;width:0;border-left:3px solid;z-index:4;pointer-events:none;filter:drop-shadow(0px 0px 1px #fff)}.marker.goal{border-color:#7659bf;border-left-style:dashed}.marker.early{border-color:#16866d}.marker.late{border-color:#c15c45}.compare-axis{display:flex;justify-content:space-between;margin-top:4px;color:#657880;font-size:.73rem}.marker-legend{display:flex;gap:9px 15px;flex-wrap:wrap;margin-top:12px;font-size:.79rem;color:#435a61}.marker-key{display:inline-block;height:15px;border-left:3px solid;vertical-align:middle;margin-right:6px}.marker-key.goal{border-color:#7659bf;border-left-style:dashed}.marker-key.early{border-color:#16866d}.marker-key.late{border-color:#c15c45}.track.with-markers{overflow:visible}.comparison-legend-title{font-size:.78rem;font-weight:700;color:#405b63;margin:12px 0 2px}.segment.actual{background:#387f70;color:white}.marker.current{background:#4385d1;width:2px}.marker.current:after{content:"Now";color:#4385d1;position:absolute;top:-15px;font-size:10px} #tracker details{margin-top:12px} #tracker .fixed-row{flex-wrap:wrap} [hidden]{display:none!important}details.card>summary{font-weight:700;cursor:pointer}details.card[open]>summary{margin-bottom:14px}#tracker .highlight{margin:0}#settings .fields{margin-top:12px}#corrections details{margin:12px 0}#dailySummary{margin-bottom:0}#trackStatus:empty,#error:empty{display:none}#results .schedule-head{margin-top:0}</style></head><body><main class="wrap"><header><h1>☁️ Little Nap Planner</h1></header>
-<section class="card" id="settings"><h2>Plan today</h2><div class="fields"><div id="firstPrompt" class="field"><label for="firstWake">First wake-up today</label><input type="time" id="firstWake"></div><div class="field"><label for="bed">Bedtime goal</label><input id="bed" type="time" value="19:30"></div><div class="field"><label for="wakeMin">Minimum wake window (minutes)</label><input id="wakeMin" type="number" min="15" max="360" step="5" value="75"></div><div class="field"><label for="wakeMax">Maximum wake window (minutes)</label><input id="wakeMax" type="number" min="15" max="360" step="5" value="110"></div><div class="field"><label for="naplen">Target nap length (minutes)</label><input id="naplen" type="number" min="10" max="300" step="5" value="60"></div><div class="field"><label for="napFlex">Nap length flexibility (± minutes)</label><input id="napFlex" type="number" min="0" max="30" step="5" value="15"></div><div class="field wide"><label for="progressive" style="display:flex;align-items:center;gap:10px"><input id="progressive" type="checkbox" style="width:22px;height:22px;min-height:0;margin:0;accent-color:#226b68"> Progressive wake windows</label><div id="progressSettings" hidden><div class="fields"><div class="field"><label for="curve">Progression pattern</label><select id="curve" style="width:100%;font:inherit;padding:12px;border:1px solid #cadada;border-radius:10px;background:white;color:#203c46"><option value="linear">Gradual increase</option><option value="slow">Shorter for longer</option><option value="fast">Longer sooner</option></select></div></div><p class="small">Uses the first wake-up today to favor shorter morning and longer evening windows.</p></div></div><div class="field wide"><div class="lbl">Mandatory naps</div><p class="small">Add as many fixed nap start times as needed. Fixed nap starts take priority. Nap lengths stay close to your target (within your tolerance); wake windows flex within your range. If needed, the window before or immediately after a mandatory nap may vary by up to 30 additional minutes; exceptions are shown. The final wake window stays within range.</p><div id="fixedList"></div><button class="secondary" type="button" id="add">+ Add mandatory nap</button></div></div><button class="secondary" id="clearFixed">Clear fixed naps</button></section>
-<section class="card" id="tracker"><div class="highlight"><div class="eyebrow" id="nextLabel">Next planned nap</div><div class="big" id="next">—</div><div class="sub" id="nextdetail"></div></div><div id="trackingPanel" hidden><button id="napAction" style="width:100%;margin-top:12px">Baby fell asleep</button><p class="small" id="dailySummary"></p><span id="totals" hidden></span><p id="trackStatus" class="small" role="alert"></p></div><p id="error" class="error" role="alert"></p></section><section class="card" id="results" aria-live="polite"><div class="schedule-head"><strong>Today’s timeline</strong><span id="bedStatus" class="small"></span></div><div id="warnings"></div><div id="alternatives" class="alternatives" hidden></div><div class="axis"><span id="axisStart"></span><span id="axisEnd"></span></div><div class="track" id="visual" role="img" aria-label="Nap schedule"></div><div id="markerLegend" class="marker-legend" hidden></div><div class="legend"><span><i class="dot" style="background:#dcebe7"></i>Awake</span><span><i class="dot" style="background:#72b6a4"></i>Suggested nap</span><span><i class="dot" style="background:#387f70"></i>Actual nap</span><span><i class="dot" style="background:#d8a958"></i>Mandatory nap</span></div><h2 style="margin-top:18px">Today’s schedule</h2><ol class="timeline" id="timeline"></ol></section><details class="card" id="corrections" hidden><summary>Nap history &amp; corrections</summary><div id="actualList"></div><details><summary>Add missed nap</summary><div class="fields"><div class="field"><label for="manualStart">Nap start</label><input type="time" id="manualStart"></div><div class="field"><label for="manualEnd">Nap end</label><input type="time" id="manualEnd"></div></div><button class="secondary" id="manualAdd">Add nap</button></details><div class="actions"><button class="secondary" id="undoNap">Undo last action</button><button class="secondary" id="newDay">Start new day</button></div><details><summary>Previous days</summary><div id="historyList"></div></details></details><p class="footer">This is a planning aid, not a medical sleep recommendation. Follow your baby's cues and feeding needs. Privacy: Nap records and preferences stay in this browser on this device. No account, analytics, or automatic sharing. Clearing browser data removes saved history. Hosting may log ordinary page requests.</p></main>
+.comparison-note{font-size:.79rem;color:#52666b;margin:8px 0 2px;line-height:1.5}.compare-row{margin:9px 0 14px}.compare-row.active .compare-track{outline:2px solid #246e69;outline-offset:2px}.compare-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:.79rem;font-weight:700}.compare-heading .selected-tag{font-weight:500;color:#246e69}.compare-track{height:54px;border:1px solid #dce6e5;border-radius:8px;position:relative;background:#dcebe7;overflow:visible}.compare-track .segment{overflow:hidden;border-radius:0}.compare-track .segment:first-child{border-radius:7px 0 0 7px}.compare-track .segment:last-of-type{border-radius:0 7px 7px 0}.marker{position:absolute;top:-3px;bottom:-3px;width:0;border-left:3px solid;z-index:4;pointer-events:none;filter:drop-shadow(0px 0px 1px #fff)}.marker.goal{border-color:#7659bf;border-left-style:dashed}.marker.early{border-color:#16866d}.marker.late{border-color:#c15c45}.compare-axis{display:flex;justify-content:space-between;margin-top:4px;color:#657880;font-size:.73rem}.marker-legend{display:flex;gap:9px 15px;flex-wrap:wrap;margin-top:12px;font-size:.79rem;color:#435a61}.marker-key{display:inline-block;height:15px;border-left:3px solid;vertical-align:middle;margin-right:6px}.marker-key.goal{border-color:#7659bf;border-left-style:dashed}.marker-key.early{border-color:#16866d}.marker-key.late{border-color:#c15c45}.track.with-markers{overflow:visible}.comparison-legend-title{font-size:.78rem;font-weight:700;color:#405b63;margin:12px 0 2px}</style></head><body><main class="wrap"><header><h1>☁️ Little Nap Planner</h1><p class="muted">Plan from any wake-up time. Flexible wake windows, consistent naps, and bedtime at the end of a valid wake window.</p></header>
+<section class="card"><h2>Plan the rest of the day</h2><div class="fields"><div class="field"><label for="woke">Last woke up</label><input id="woke" type="time" value="14:00"></div><div class="field"><label for="bed">Bedtime goal</label><input id="bed" type="time" value="19:30"></div><div class="field"><label for="wakeMin">Minimum wake window (minutes)</label><input id="wakeMin" type="number" min="15" max="360" step="5" value="75"></div><div class="field"><label for="wakeMax">Maximum wake window (minutes)</label><input id="wakeMax" type="number" min="15" max="360" step="5" value="110"></div><div class="field"><label for="naplen">Target nap length (minutes)</label><input id="naplen" type="number" min="10" max="300" step="5" value="60"></div><div class="field"><label for="napFlex">Nap length flexibility (± minutes)</label><input id="napFlex" type="number" min="0" max="30" step="5" value="15"></div><div class="field wide"><div class="lbl">Mandatory naps</div><p class="small">Add as many fixed nap start times as needed. Fixed nap starts take priority. Nap lengths stay close to your target (within your tolerance); wake windows flex within your range.</p><div id="fixedList"></div><button class="secondary" type="button" id="add">+ Add mandatory nap</button></div></div><div class="actions"><button id="calc">Update schedule</button><button class="secondary" id="now">Just woke up now</button><button class="secondary" id="clearFixed">Clear fixed naps</button></div><p id="error" class="error" role="alert"></p></section>
+<section class="card" id="results" aria-live="polite"><h2>Remaining-day schedule</h2><div class="highlight"><div class="eyebrow">Next planned nap</div><div class="big" id="next">—</div><div class="sub" id="nextdetail"></div></div><div id="warnings"></div><div id="alternatives" class="alternatives" hidden></div><div class="schedule-head"><strong>Visual timeline</strong><span class="small">Wake-up → bedtime · final wake window enforced</span></div><div class="axis"><span id="axisStart"></span><span id="axisEnd"></span></div><div class="track" id="visual" role="img" aria-label="Nap schedule"></div><div id="markerLegend" class="marker-legend" hidden></div><div class="legend"><span><i class="dot" style="background:#dcebe7"></i>Awake</span><span><i class="dot" style="background:#72b6a4"></i>Suggested nap</span><span><i class="dot" style="background:#d8a958"></i>Mandatory nap</span></div><h2 style="margin-top:24px">Schedule details</h2><ol class="timeline" id="timeline"></ol></section><p class="footer">This is a planning aid, not a medical sleep recommendation. Follow your baby's cues and feeding needs. Data stays on each device; no login or sync.</p></main>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), DAY=1440;let fixedTimes=[];
 const tm=s=>/^\d\d:\d\d$/.test(s)&&+s.slice(0,2)<24&&+s.slice(3)<60?+s.slice(0,2)*60+(+s.slice(3)):null;
 const fmt=x=>{let v=((x%DAY)+DAY)%DAY,h=Math.floor(v/60);return `${h%12||12}:${String(v%60).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
-const clock=n=>`${String(Math.floor(n/60)%24).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-const current=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-let tracker={enabled:true,date:today(),first:null,naps:[],active:null,history:[],undo:null};
-try{Object.assign(tracker,JSON.parse(localStorage.getItem('littleNapTrackerV8')||'{}'))}catch(e){}
-tracker.enabled=true;
-function persistTracker(){try{localStorage.setItem('littleNapTrackerV8',JSON.stringify(tracker))}catch(e){$('trackStatus').textContent='Storage unavailable; tracking may not survive closing the app.'}}
-function snapshot(){tracker.undo=JSON.stringify({date:tracker.date,first:tracker.first,naps:tracker.naps,active:tracker.active,history:tracker.history})}
-function stamp(date,minute){const [y,m,d]=date.split('-').map(Number);return new Date(y,m-1,d,0,minute).toISOString()}
-function dated(n,date){return {...n,date,startAt:n.startAt||stamp(date,n.start),endAt:n.endAt||stamp(date,n.end)}}
-function archive(){if(tracker.first!==null)tracker.history.unshift({date:tracker.date,first:tracker.first,naps:tracker.naps.map(n=>dated(n,tracker.date)),...(tracker.active!==null?{unfinishedNap:{start:tracker.active,startAt:stamp(tracker.date,tracker.active)}}:{})});tracker.history=tracker.history.slice(0,365);tracker.date=today();tracker.first=null;tracker.naps=[];tracker.active=null;tracker.undo=null;fixedTimes=[];$('manualStart').value='';$('manualEnd').value='';renderFixed();persistTracker();save()}
-function rollover(){if(tracker.date===today())return false;archive();refreshTracker();return true}
-function validNap(a,b,skip=-1){return a!==null&&b!==null&&tracker.first!==null&&a>=tracker.first&&b>a&&b<=current()&&!tracker.naps.some((n,i)=>i!==skip&&a<n.end&&b>n.start)&&(tracker.active===null||b<=tracker.active)}
-function refreshTracker(){
- $('trackingPanel').hidden=false;$('firstWake').value=tracker.first===null?'':clock(tracker.first);
- $('totals').textContent=`${tracker.naps.length} naps · ${tracker.naps.reduce((a,n)=>a+n.end-n.start,0)} min`;
- $('napAction').textContent=tracker.active===null?'Baby fell asleep':'Baby woke up';$('undoNap').disabled=!tracker.undo;
- $('trackStatus').textContent=tracker.active===null?(tracker.first===null?'Enter the first wake-up today.':'Currently awake'):`Sleeping since ${fmt(tracker.active)}`;
- $('actualList').replaceChildren();tracker.naps.forEach((n,i)=>{const r=document.createElement('div');r.className='fixed-row';const t=document.createElement('span');t.textContent=`Nap ${i+1}: ${rng(n.start,n.end)} · ${n.end-n.start} min`;const e=document.createElement('button');e.className='secondary';e.textContent='Edit';e.onclick=()=>{if(rollover()){plan();return}const a=prompt('Start (HH:MM, 24-hour)',clock(n.start));if(a===null)return;const b=prompt('End (HH:MM, 24-hour)',clock(n.end));if(b===null)return;const x=tm(a),y=tm(b);if(rollover()){plan();return}if(!validNap(x,y,i)){alert('Invalid or overlapping nap.');return}snapshot();tracker.naps[i]={start:x,end:y};updateTracker()};const d=document.createElement('button');d.className='remove';d.textContent='Delete';d.onclick=()=>{if(rollover()){plan();return}snapshot();tracker.naps.splice(i,1);updateTracker()};r.append(t,e,d);$('actualList').append(r)});
- $('historyList').replaceChildren();for(const h of tracker.history){const d=document.createElement('details'),q=document.createElement('summary');q.textContent=`${h.date} · ${h.naps.length} naps · ${h.naps.reduce((a,n)=>a+n.end-n.start,0)} min`;d.append(q);for(const n of h.naps){const t=document.createElement('p');t.textContent=rng(n.start,n.end);d.append(t)}if(h.unfinishedNap){const t=document.createElement('p');t.textContent=`Unfinished nap started ${fmt(h.unfinishedNap.start)} (end not recorded)`;d.append(t)}$('historyList').append(d)}
- $('corrections').hidden=false;$('napAction').disabled=tracker.first===null;$('dailySummary').textContent=tracker.first===null?'':$('totals').textContent;if(tracker.first!==null&&tracker.active===null)$('trackStatus').textContent='';
-}
-function updateTracker(){tracker.naps=tracker.naps.map(n=>dated(n,tracker.date));tracker.naps.sort((a,b)=>a.start-b.start);refreshTracker();persistTracker();plan()}
 const rng=(a,b)=>`${fmt(a)} – ${fmt(b)}`;
-function save(){try{localStorage.setItem('littleNapSettingsV3',JSON.stringify({bed:$('bed').value,wakeMin:$('wakeMin').value,wakeMax:$('wakeMax').value,naplen:$('naplen').value,napFlex:$('napFlex').value,fixedTimes,progressive:$('progressive').checked,curve:$('curve').value}))}catch(e){}}
+function save(){try{localStorage.setItem('littleNapSettingsV3',JSON.stringify({woke:$('woke').value,bed:$('bed').value,wakeMin:$('wakeMin').value,wakeMax:$('wakeMax').value,naplen:$('naplen').value,napFlex:$('napFlex').value,fixedTimes}))}catch(e){}}
 function renderFixed(){let root=$('fixedList');root.replaceChildren();fixedTimes.forEach((v,i)=>{const row=document.createElement('div');row.className='fixed-row';const group=document.createElement('div');const label=document.createElement('label');label.textContent=`Mandatory nap ${i+1} start`;label.htmlFor=`fixed-${i}`;const input=document.createElement('input');input.type='time';input.id=`fixed-${i}`;input.value=v;input.addEventListener('change',()=>{fixedTimes[i]=input.value;plan()});group.append(label,input);const remove=document.createElement('button');remove.className='remove';remove.textContent='Remove';remove.type='button';remove.setAttribute('aria-label',`Remove mandatory nap ${i+1}`);remove.addEventListener('click',()=>{fixedTimes.splice(i,1);renderFixed();plan()});row.append(group,remove);root.append(row)})}
 function warn(t){const n=document.createElement('div');n.className='warning';n.textContent=t;$('warnings').append(n)}
 function row(start,title,description,type){const li=document.createElement('li'),left=document.createElement('div'),right=document.createElement('div'),name=document.createElement('strong'),desc=document.createElement('div');left.className='time';left.textContent=fmt(start);name.textContent=title;desc.className='small';desc.textContent=description;right.append(name,desc);if(type){const tag=document.createElement('span');tag.className='pill '+(type==='fixed'?'fixed':'');tag.textContent=type==='fixed'?'Mandatory':'Suggested';right.append(tag)}li.append(left,right);$('timeline').append(li)}
 function draw(start,bed,events,goal=bed,options=null,mode='goal'){
- if(tracker.enabled&&tracker.first!==null){events=[...tracker.naps.map(n=>({...n,actual:true})),...events];start=tracker.first;}
  const visual=$('visual'),legend=$('markerLegend');visual.replaceChildren();legend.replaceChildren();
  const hasOptions=!!(options&&(options.early||options.late));
  visual.classList.remove('compare-mode');visual.classList.toggle('with-markers',hasOptions);legend.hidden=false;
@@ -48,16 +24,16 @@ function draw(start,bed,events,goal=bed,options=null,mode='goal'){
  key('goal','Goal',goal);
  if(hasOptions){if(options.early)key('early','Early',options.early.bed);if(options.late)key('late','Late',options.late.bed)}
  const segments=[];let last=start;
- for(const e of events){if(e.start>last)segments.push({start:last,end:e.start,type:'wake'});segments.push({...e,type:e.actual?'actual':e.fixed?'fixed':'nap'});last=e.end}
+ for(const e of events){if(e.start>last)segments.push({start:last,end:e.start,type:'wake'});segments.push({...e,type:e.fixed?'fixed':'nap'});last=e.end}
  if(last<bed)segments.push({start:last,end:bed,type:'wake'});
  for(const seg of segments){
   const item=document.createElement('div');item.className='segment '+seg.type;
   item.style.left=`${(seg.start-start)/total*100}%`;item.style.width=`${(seg.end-seg.start)/total*100}%`;
-  item.title=`${seg.type==='wake'?'Awake':seg.type==='fixed'?'Mandatory nap':seg.type==='actual'?'Actual nap':'Suggested nap'}: ${rng(seg.start,seg.end)}`;
+  item.title=`${seg.type==='wake'?'Awake':seg.type==='fixed'?'Mandatory nap':'Suggested nap'}: ${rng(seg.start,seg.end)}`;
   if((seg.end-seg.start)/total>.085){const tag=document.createElement('div');tag.className='tracklabel';tag.textContent=seg.type==='wake'?'Awake':`${Math.round(seg.end-seg.start)}m`;item.append(tag)}
   visual.append(item);
  }
- const marks=[['goal',goal]];if(tracker.enabled&&current()>=start&&current()<=maxBed)marks.push(['current',current()]);
+ const marks=[['goal',goal]];
  if(hasOptions){if(options.early)marks.push(['early',options.early.bed]);if(options.late)marks.push(['late',options.late.bed])}
  for(const [kind,time] of marks){
   const marker=document.createElement('div');marker.className='marker '+kind;
@@ -70,71 +46,38 @@ function draw(start,bed,events,goal=bed,options=null,mode='goal'){
 // Optimize the entire remaining day, including the LAST wake window before bedtime.
 // All fixed naps are required, all nap durations equal the target, and every wake
 // window (including the final one) must fall within the user-specified range.
-// Preference anchored to the typical morning, not the latest wake-up.
-function wakePreference(min,max,profile){
- const middle=(min+max)/2;
- if(!profile)return ()=>middle;
- const exponent=profile.curve==='slow'?2:profile.curve==='fast'?0.5:1;
- return t=>min+(max-min)*Math.pow(Math.max(0,Math.min(1,(t-profile.morning)/Math.max(1,profile.goal-max-profile.morning))),exponent);
-}
-// Normalize the curve to the available awake budget for each candidate nap count.
-function normalizedTargets(w,bed,min,max,target,count,profile){
- const n=count+1, avg=(bed-w-count*target)/n;
- if(!profile)return Array(n).fill(Math.max(min,Math.min(max,avg)));
- const exponent=profile.curve==='slow'?2:profile.curve==='fast'?0.5:1;
- const span=Math.max(1,profile.goal-profile.morning);
- const a=Math.max(0,Math.min(1,(w-profile.morning)/span));
- const raw=Array.from({length:n},(_,i)=>min+(max-min)*Math.pow(a+(1-a)*(n===1?1:i/(n-1)),exponent));
- let lo=-1000,hi=1000;
- for(let k=0;k<40;k++){const mid=(lo+hi)/2;const sum=raw.reduce((s,x)=>s+Math.max(min,Math.min(max,x+mid)),0);if(sum<avg*n)lo=mid;else hi=mid;}
- return raw.map(x=>Math.max(min,Math.min(max,x+(lo+hi)/2)));
-}
-function optimize(w,bed,min,max,target,flex,fixed,relax=0,profile=null,onlyCount=null){
- const now=current(), low=Math.max(10,target-flex), high=Math.min(300,target+flex), scale=Math.max(1,(max-min)/2);
- let answer=null;
- const maxCount=Math.floor((bed-w-min)/(Math.max(15,min-relax)+low));
- for(let count=fixed.length;count<=maxCount;count++){
-  if(onlyCount!==null&&count!==onlyCount)continue;
-  if(bed-w>(count+1)*max+count*high+2*fixed.length*relax||bed-w<(count+1)*min+count*low-2*fixed.length*relax)continue;
-  const prefs=normalizedTargets(w,bed,min,max,target,count,profile), memo=new Map();
-  function walk(t,i,k,recovery){
-   const key=[t,i,k,recovery?1:0].join('|');if(memo.has(key))return memo.get(key);
-   const remaining=count-k, available=bed-t;
-   if(remaining<fixed.length-i||available<(remaining+1)*min+remaining*low-(2*(fixed.length-i)+(recovery?1:0))*relax||available>(remaining+1)*max+remaining*high+(2*(fixed.length-i)+(recovery?1:0))*relax)return null;
-   let best=null;
-   const costWake=x=>Math.pow((x-prefs[k])/scale,2);
-   if(k===count){if(i===fixed.length&&bed>=now&&available>=min&&available<=max)best={score:costWake(available),events:[]};}
-   else{
-    const next=fixed[i];
-    const lo=Math.max(now,t+Math.max(15,min-(recovery?relax:0))),hi=Math.min(t+max+(recovery?relax:0),bed-low-min,next?next.start-1:Infinity);
-    function attempt(start,isFixed){
-     const gap=start-t;
-     for(let len=low;len<=high;len++){
-      const end=start+len, following=fixed[i+(isFixed?1:0)];
-      if(end>bed-min||(following&&end>=following.start))continue;
-      const tail=walk(end,i+(isFixed?1:0),k+1,isFixed);if(!tail)continue;
-      const score=tail.score+costWake(gap)+1000*Math.max(0,min-gap,gap-max)+2*Math.pow((len-target)/Math.max(1,flex),2);
-      if(!best||score<best.score-1e-10)best={score,events:[{start,end,fixed:isFixed},...tail.events]};
-     }
-    }
-    for(let start=lo;start<=hi;start++)attempt(start,false);
-    if(next&&next.start>=now&&next.start-t>=Math.max(15,min-relax)&&next.start-t<=max+relax)attempt(next.start,true);
-   }
-   memo.set(key,best);return best;
+function solve(w,bed,min,max,nl,fixed){
+ const middle=(min+max)/2, scale=Math.max(1,(max-min)/2),memo=new Map();
+ function walk(t,i){
+  const key=t+'|'+i;if(memo.has(key))return memo.get(key);
+  let best=null;
+  const final=bed-t;
+  if(i===fixed.length&&final>=min&&final<=max) best={score:Math.pow((final-middle)/scale,2),events:[]};
+  const lo=t+min,hi=Math.min(t+max,bed-nl);
+  if(lo<=hi){
+   const next=fixed[i];
+   const evaluate=(start,isFixed)=>{
+    const end=start+nl;
+    if(next && !isFixed && end>next.start)return;
+    if(isFixed && i+1<fixed.length && end>fixed[i+1].start)return;
+    const tail=walk(end,i+(isFixed?1:0));if(!tail)return;
+    const cost=Math.pow(((start-t)-middle)/scale,2)+0.08+tail.score;
+    if(!best||cost<best.score)best={score:cost,events:[{start,end,fixed:isFixed},...tail.events]};
+   };
+   // Each optional nap must finish before the next required fixed nap.
+   const optionalHi=next?Math.min(hi,next.start-1-nl):hi;
+   for(let start=lo;start<=optionalHi;start++)evaluate(start,false);
+   if(next&&next.start>=lo&&next.start<=hi)evaluate(next.start,true);
   }
-  const candidate=walk(w,0,0,false);if(!candidate)continue;
-  // Prefer a budget near the midpoint across counts, rather than rewarding flat clipped curves.
-  const awake=bed-w-candidate.events.reduce((s,e)=>s+e.end-e.start,0), avg=awake/(count+1);
-  const rank=candidate.score/(count+1)+Math.pow((avg-(min+max)/2)/scale,2)+0.02*count;
-  if(!answer||rank<answer.rank)answer={...candidate,rank,len:target};
+  memo.set(key,best);return best;
  }
- return answer;
+ return walk(w,0);
 }
 // When the target bedtime is infeasible, compare two different nap cycles:
 // earlier bedtime following fewer naps versus later bedtime following an extra nap.
 // Each possibility is a COMPLETE valid schedule with every final wake window checked.
-function findAlternatives(w,goal,min,max,target,flex,fixed,relax=0,profile=null){
- const maxBed=w+DAY, preferred=wakePreference(min,max,profile), scale=Math.max(1,(max-min)/2);
+function findAlternatives(w,goal,min,max,target,flex,fixed){
+ const maxBed=w+DAY, middle=(min+max)/2, scale=Math.max(1,(max-min)/2);
  const byCount={early:new Map(),late:new Map()};
  function best(kind,count,candidate){
   const old=byCount[kind].get(count), delta=Math.abs(candidate.bed-goal);
@@ -160,24 +103,23 @@ function findAlternatives(w,goal,min,max,target,flex,fixed,relax=0,profile=null)
     const state=reached.get(key);if(!state)continue;
     const {i,count}=state;
     if(i===fixed.length){
-     const lower=Math.max(current(),t+min),upper=Math.min(t+max,maxBed);
+     const lower=t+min,upper=Math.min(t+max,maxBed);
      if(lower<=upper){
       const earlier=Math.min(upper,goal-1),later=Math.max(lower,goal+1);
-      const endCost=bed=>Math.pow(((bed-t)-preferred(t))/scale,2);
+      const endCost=bed=>Math.pow(((bed-t)-middle)/scale,2);
       if(earlier>=lower)best('early',count,{bed:earlier,score:state.score+endCost(earlier),events:state.events,len});
       if(later<=upper)best('late',count,{bed:later,score:state.score+endCost(later),events:state.events,len});
      }
     }
     if(t+min+len+min>maxBed)continue;
-    const next=fixed[i],recovery=i>0&&t===fixed[i-1].start+len,lo=t+((recovery||next)?Math.max(15,min-relax):min),hi=Math.min(t+max+((recovery||next)?relax:0),maxBed-len-min);
-    for(let start=Math.max(lo,current());start<=hi;start++){
+    const next=fixed[i],lo=t+min,hi=Math.min(t+max,maxBed-len-min);
+    for(let start=lo;start<=hi;start++){
      const isFixed=!!next&&start===next.start;
-     if(!isFixed&&!recovery&&(start-t<min||start-t>max))continue;
      if(next&&!isFixed&&start+len>next.start)continue;
      if(next&&start>next.start)break;
      if(isFixed&&i+1<fixed.length&&start+len>fixed[i+1].start)continue;
      const end=start+len,j=i+(isFixed?1:0);
-     const cost=state.score+1000*Math.max(0,min-(start-t),start-t-max)+Math.pow(((start-t)-preferred(t))/scale,2)+.08;
+     const cost=state.score+Math.pow(((start-t)-middle)/scale,2)+.08;
      offer(end,j,count+1,cost,[...state.events,{start,end,fixed:isFixed}]);
     }
    }
@@ -208,13 +150,13 @@ function findAlternatives(w,goal,min,max,target,flex,fixed,relax=0,profile=null)
 function renderSchedule(w,goal,bed,answer,mn,mx,nl,mode,options=null){
  $('timeline').replaceChildren();$('warnings').replaceChildren();
  const events=answer.events;
- let actualPrev=tracker.first;tracker.naps.forEach((n,i)=>{row(n.start,`Nap ${i+1} · Actual`,`${rng(n.start,n.end)} · ${n.end-n.start} min nap · ${n.start-actualPrev} min awake`);actualPrev=n.end;});let prev=w; $('bedStatus').textContent=mode==='goal'?'On track · '+fmt(bed):'Adjusted · '+fmt(bed);
- events.forEach((e,i)=>{if(e.start-prev<mn||e.start-prev>mx)warn(`Nap ${i+1}: ${e.start-prev}-minute wake window outside target (${mn}–${mx}); fixed-nap exception.`);row(e.start,`Nap ${i+1+(tracker.enabled?tracker.naps.length:0)}`,`${rng(e.start,e.end)} · ${e.end-e.start}-minute nap · ${e.start-prev}-minute wake window`,e.fixed?'fixed':'suggested');prev=e.end});
+ row(w,'Last woke up','Planning starts here');let prev=w;
+ events.forEach((e,i)=>{row(e.start,`Nap ${i+1}`,`${rng(e.start,e.end)} · ${answer.len}-minute nap · ${e.start-prev}-minute wake window`,e.fixed?'fixed':'suggested');prev=e.end});
  const final=bed-prev;
  row(bed,mode==='goal'?'Bedtime goal':'Adjusted bedtime',`Final wake window: ${final} minutes (within ${mn}–${mx} minutes)`);
- $('nextLabel').textContent=events.length?'Next planned nap':'Next event';$('next').textContent=events.length?rng(events[0].start,events[0].end):`Bedtime: ${fmt(bed)}`;
- $('nextdetail').textContent=events.length?`${events[0].fixed?'Mandatory':'Suggested'} nap · ${events[0].end-events[0].start} minutes · wake window ${events[0].start-w} minutes`:`Final wake window: ${final} minutes (valid)`;
- if($('progressive').checked&&events.length&&new Set([...events.map((e,i)=>e.start-(i?events[i-1].end:w)),final]).size===1)warn('The selected bedtime and nap constraints require equal remaining wake windows.');draw(w,bed,events,goal,options,mode);
+ $('next').textContent=events.length?rng(events[0].start,events[0].end):`Bedtime: ${fmt(bed)}`;
+ $('nextdetail').textContent=events.length?`${events[0].fixed?'Mandatory':'Suggested'} nap · ${answer.len} minutes · wake window ${events[0].start-w} minutes`:`Final wake window: ${final} minutes (valid)`;
+ draw(w,bed,events,goal,options,mode);
 }
 function showAlternatives(options,w,goal,mn,mx,nl){
  const root=$('alternatives');root.replaceChildren();root.hidden=false;
@@ -231,47 +173,36 @@ function showAlternatives(options,w,goal,mn,mx,nl){
   const heading=document.createElement('div');heading.className='eyebrow';heading.textContent=kind==='early'?'Early bedtime':'Late bedtime';card.append(heading);
   const time=document.createElement('div');time.className='big';time.textContent=entry?fmt(entry.bed):'Unavailable';card.append(time);
   const detail=document.createElement('div');detail.className='small';
-  detail.textContent=entry?`${Math.abs(entry.bed-goal)} min ${kind==='early'?'earlier':'later'} · ${entry.events.length} nap${entry.events.length===1?'':'s'} · ${entry.events.length?Math.round(entry.events.reduce((s,e)=>s+e.end-e.start,0)/entry.events.length):0} min/nap avg`:'No valid option';card.append(detail);
+  detail.textContent=entry?`${Math.abs(entry.bed-goal)} min ${kind==='early'?'earlier':'later'} · ${entry.events.length} nap${entry.events.length===1?'':'s'} · ${entry.len} min/nap`:'No valid option';card.append(detail);
   if(entry)card.addEventListener('click',()=>select(kind));
   root.append(card);
  }
  if(selected)select(selected);
 }
 function plan(){
- rollover();
- $('progressSettings').hidden=!$('progressive').checked;$('bedStatus').textContent='';$('nextLabel').textContent=tracker.enabled&&tracker.active!==null?'Currently sleeping':'Next planned nap';$('error').textContent='';$('axisStart').textContent='';$('axisEnd').textContent='';$('markerLegend').hidden=true;save();
- if(tracker.enabled){if(tracker.first===null||tracker.active!==null){$('next').textContent=tracker.active!==null?'Nap in progress':'Enter first wake-up';$('nextdetail').textContent=tracker.active!==null?`Since ${fmt(tracker.active)} · schedule updates on waking`:'Enter morning wake-up to begin.';$('timeline').replaceChildren();$('warnings').replaceChildren();$('alternatives').hidden=true;$('visual').replaceChildren();$('markerLegend').hidden=true;if(tracker.active!==null){const end=Math.max(current(),tracker.active+1);draw(tracker.first,Math.max(end,tm($('bed').value)||end),[{start:tracker.active,end,actual:true}]);}return;} }
- const w=tracker.naps.at(-1)?.end??tracker.first,b=tm($('bed').value),mn=Number($('wakeMin').value),mx=Number($('wakeMax').value),nl=Number($('naplen').value),flex=Number($('napFlex').value);
+ const w=tm($('woke').value),b=tm($('bed').value),mn=Number($('wakeMin').value),mx=Number($('wakeMax').value),nl=Number($('naplen').value),flex=Number($('napFlex').value);
  $('error').textContent='';$('warnings').replaceChildren();$('timeline').replaceChildren();$('alternatives').hidden=true;$('alternatives').replaceChildren();
  if(w===null||b===null||!Number.isInteger(mn)||!Number.isInteger(mx)||!Number.isInteger(nl)||mn<15||mx>360||mn>mx||nl<10||nl>300||!Number.isInteger(flex)||flex<0||flex>30||fixedTimes.some(v=>tm(v)===null)){
   $('error').textContent='Check inputs: wake windows 15–360 min (minimum ≤ maximum), nap length 10–300 min, flexibility 0–30 min.';$('next').textContent='—';$('nextdetail').textContent='';$('visual').replaceChildren();return;
  }
- const bed=b<=tracker.first?b+DAY:b;
- $('progressSettings').hidden=!$('progressive').checked;
- let profile=null;
- if($('progressive').checked){
-  let morning=tracker.first;
-  if(morning===null){$('error').textContent='Enter the first wake-up today.';$('next').textContent='—';$('nextdetail').textContent='';$('visual').replaceChildren();return}
-  if(morning>w && bed>DAY && morning>b)morning-=DAY;
-  profile={morning,goal:bed,curve:$('curve').value};
- }
+ const bed=b<=w?b+DAY:b;
  let fixed=[];
  for(let i=0;i<fixedTimes.length;i++){
-  let f=tm(fixedTimes[i]);if(tracker.enabled&&f<Math.max(w,current())){if(!tracker.naps.some(n=>n.start<=f&&n.end>f))warn(`Mandatory nap at ${fmt(f)} has passed without a matching recorded nap.`);continue;}if(f<w)f+=DAY;
+  let f=tm(fixedTimes[i]);if(f<w)f+=DAY;
   if(f>=bed){warn(`Mandatory nap ${i+1} at ${fmt(f)} is outside the original planning period and was not included.`);continue}
   fixed.push({start:f,index:i+1});
  }
  fixed.sort((a,b)=>a.start-b.start);
  for(let i=1;i<fixed.length;i++)if(fixed[i].start===fixed[i-1].start){$('error').textContent=`Two mandatory naps are set for ${fmt(fixed[i].start)}. Remove one or choose different times.`;$('next').textContent='—';$('nextdetail').textContent='';$('visual').replaceChildren();save();return}
  let answer=null,rank=Infinity;
- const recoveryLimit=fixed.length?30:0;
- for(const relax of [...new Set([0,recoveryLimit])]){
- answer=optimize(w,bed,mn,mx,nl,flex,fixed,relax,profile);
- if(answer){renderSchedule(w,bed,bed,answer,mn,mx,nl,'goal');save();return}
+ for(let len=Math.max(10,nl-flex);len<=Math.min(300,nl+flex);len++){
+  const candidate=solve(w,bed,mn,mx,len,fixed);if(!candidate)continue;
+  const score=candidate.score+Math.pow((len-nl)/Math.max(1,flex),2)*2;
+  if(score<rank){rank=score;answer={...candidate,len}}
  }
+ if(answer){renderSchedule(w,bed,bed,answer,mn,mx,nl,'goal');save();return}
  $('next').textContent='Finding nearest bedtimes…';$('nextdetail').textContent='Target bedtime is not feasible with your current constraints.';
- const options=findAlternatives(w,bed,mn,mx,nl,flex,fixed,recoveryLimit,profile);
- for(const kind of ['early','late']){const e=options[kind];if(e){const refined=optimize(w,e.bed,mn,mx,nl,flex,fixed,recoveryLimit,profile,e.events.length);if(refined)options[kind]={...e,...refined};}}
+ const options=findAlternatives(w,bed,mn,mx,nl,flex,fixed);
  if(options.early||options.late){showAlternatives(options,w,bed,mn,mx,nl)}
  else{
   $('next').textContent='No valid schedule found';$('nextdetail').textContent='No earlier or later bedtime within 24 hours of the last wake-up can meet all the constraints.';
@@ -284,19 +215,11 @@ try{
  const v3=JSON.parse(localStorage.getItem('littleNapSettingsV3')||'null');
  const legacy=v3?null:JSON.parse(localStorage.getItem('littleNapSettingsV2')||'null');
  const saved=v3||legacy;
- if(saved){$('progressive').checked=saved.progressive===true;for(const id of ['bed','wakeMin','wakeMax','naplen','napFlex','curve'])if(saved[id]!=null)$(id).value=saved[id];if(legacy&&legacy.wakewin){const old=Number(legacy.wakewin);$('wakeMin').value=String(Math.max(15,old-15));$('wakeMax').value=String(Math.min(360,old+20))}if(Array.isArray(saved.fixedTimes))fixedTimes=saved.fixedTimes.slice(0,30)}
+ if(saved){for(const id of ['woke','bed','wakeMin','wakeMax','naplen','napFlex'])if(saved[id]!=null)$(id).value=saved[id];if(legacy&&legacy.wakewin){const old=Number(legacy.wakewin);$('wakeMin').value=String(Math.max(15,old-15));$('wakeMax').value=String(Math.min(360,old+20))}if(Array.isArray(saved.fixedTimes))fixedTimes=saved.fixedTimes.slice(0,30)}
 }catch(e){}
-tracker.naps=tracker.naps.map(n=>dated(n,tracker.date));tracker.history=tracker.history.map(h=>({...h,naps:h.naps.map(n=>dated(n,h.date))}));rollover();
-$('firstWake').onchange=()=>{const entered=$('firstWake').value;rollover();$('firstWake').value=entered;const a=tm($('firstWake').value);if(a===null||a>current()||tracker.naps.some(n=>n.start<a)||(tracker.active!==null&&tracker.active<a)){alert('Choose a wake-up before recorded naps and not in the future.');refreshTracker();return}snapshot();tracker.first=a;updateTracker()};
-$('napAction').onclick=()=>{if(rollover()){plan();return}if(tracker.first===null){alert('Enter first wake-up first.');return}const t=current();if(tracker.active===null){if(t<(tracker.naps.at(-1)?.end??tracker.first)){alert('Check wake-up time.');return}snapshot();tracker.active=t}else{if(t<=tracker.active){alert('Nap must end after its start on the same day.');return}snapshot();tracker.naps.push({start:tracker.active,end:t});tracker.active=null}updateTracker()};
-$('manualAdd').onclick=()=>{if(rollover()){plan();return}const a=tm($('manualStart').value),b=tm($('manualEnd').value);if(!validNap(a,b)){alert('Enter a completed, non-overlapping nap after first wake-up.');return}snapshot();tracker.naps.push({start:a,end:b});updateTracker()};
-$('newDay').onclick=()=>{if(rollover()){plan();return}if(!confirm('Archive today and start a new day?'))return;snapshot();archive();updateTracker()};
-$('undoNap').onclick=()=>{if(rollover()){plan();return}if(!tracker.undo)return;Object.assign(tracker,JSON.parse(tracker.undo));tracker.undo=null;updateTracker()};
-refreshTracker();persistTracker();
 renderFixed();$('add').addEventListener('click',()=>{fixedTimes.push('12:30');renderFixed();plan();$('fixedList').lastElementChild?.querySelector('input')?.focus()});
-$('clearFixed').addEventListener('click',()=>{fixedTimes=[];renderFixed();plan()});
-for(const id of ['bed','wakeMin','wakeMax','naplen','napFlex','progressive','curve'])$(id).addEventListener('change',plan);
+$('clearFixed').addEventListener('click',()=>{fixedTimes=[];renderFixed();plan()});$('calc').addEventListener('click',plan);
+$('now').addEventListener('click',()=>{const d=new Date();$('woke').value=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;plan()});
+for(const id of ['woke','bed','wakeMin','wakeMax','naplen','napFlex'])$(id).addEventListener('change',plan);
 plan();
-function checkDay(){if(rollover()||tracker.first!==null)plan()}
-window.addEventListener('focus',checkDay);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});setInterval(checkDay,60000);
 })();</script><script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
