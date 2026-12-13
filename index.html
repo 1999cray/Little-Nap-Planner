@@ -17,8 +17,9 @@
 .nap-summary-type{font-size:.72rem;font-weight:650;color:#45676b;background:#eaf1f1;border-radius:20px;padding:3px 7px;flex:none}
 .nap-summary-type.planned{background:#fff0d8;color:#865d18}
 #add{margin-top:8px}
-</style></head><body><main class="wrap"><header><h1>☁️ Little Nap Planner</h1><p class="muted">Plan from any wake-up time. Flexible wake windows, consistent naps, and bedtime at the end of a valid wake window.</p></header>
-<section class="card"><h2>Plan the rest of the day</h2><div class="fields"><div class="field"><label for="woke">First wake-up / planning start</label><input id="woke" type="time" value="14:00"></div><div class="field"><label for="bed">Bedtime goal</label><input id="bed" type="time" value="19:30"></div><div class="field"><label for="wakeMin">Minimum wake window (minutes)</label><input id="wakeMin" type="number" min="15" max="360" step="5" value="75"></div><div class="field"><label for="wakeMax">Maximum wake window (minutes)</label><input id="wakeMax" type="number" min="15" max="360" step="5" value="110"></div><div class="field"><label for="naplen">Target nap length (minutes)</label><input id="naplen" type="number" min="10" max="300" step="5" value="60"></div><div class="field"><label for="napFlex">Nap length flexibility (± minutes)</label><input id="napFlex" type="number" min="0" max="30" step="5" value="15"></div><div class="field wide"><details class="nap-section" id="napSection" open><summary><span>Planned &amp; logged naps</span><span class="nap-count" id="napCount"></span></summary><p class="small">Plan a nap by entering its start time. Log a completed nap by entering its actual start and length. The remaining schedule adjusts automatically.</p><div id="fixedList"></div></details><button class="secondary" type="button" id="add">+ Add nap</button><details style="margin-top:12px"><summary>Previous days</summary><div id="history" class="small"></div></details></div></div><div class="actions"><button id="calc">Update schedule</button><button class="secondary" id="now">Just woke up now</button><button class="secondary" id="clearFixed">Clear naps</button></div><p id="error" class="error" role="alert"></p></section>
+ .field .progress-toggle{display:flex;align-items:center;gap:8px;margin:0}.field .progress-toggle input{width:19px;height:19px;accent-color:#246e69;margin:0;flex:none}#progressSettings{margin-top:10px}#curve{width:100%;height:45px;border:1px solid #cbd9d9;border-radius:9px;background:#fff;color:#203b46;font-size:1rem;padding:8px}#progressSettings[hidden]{display:none}
+</style></head><body><main class="wrap"><header><h1>☁️ Little Nap Planner</h1><p class="muted">Enter the last wake-up to plan the next nap, or use the morning wake-up and log naps to plan the full day.</p></header>
+<section class="card"><h2>Plan the rest of the day</h2><div class="fields"><div class="field"><label for="woke">Last woke up</label><input id="woke" type="time" value="14:00"></div><div class="field"><label for="bed">Bedtime goal</label><input id="bed" type="time" value="19:30"></div><div class="field"><label for="wakeMin">Minimum wake window (minutes)</label><input id="wakeMin" type="number" min="15" max="360" step="5" value="75"></div><div class="field"><label for="wakeMax">Maximum wake window (minutes)</label><input id="wakeMax" type="number" min="15" max="360" step="5" value="110"></div><div class="field"><label for="naplen">Target nap length (minutes)</label><input id="naplen" type="number" min="10" max="300" step="5" value="60"></div><div class="field"><label for="napFlex">Nap length flexibility (± minutes)</label><input id="napFlex" type="number" min="0" max="30" step="5" value="15"></div><div class="field wide"><label class="progress-toggle"><input type="checkbox" id="progressive"> Progressively longer wake windows</label><div id="progressSettings" hidden><label for="curve">Wake-window progression</label><select id="curve"><option value="linear">Gradual increase</option><option value="slow">Shorter for longer</option><option value="fast">Longer sooner</option></select><p class="small">Distributes awake time from the entered wake-up through bedtime, within your limits.</p></div></div><div class="field wide"><details class="nap-section" id="napSection" open><summary><span>Planned &amp; logged naps</span><span class="nap-count" id="napCount"></span></summary><p class="small">Plan a nap by entering its start time. Log a completed nap by entering its actual start and length. The remaining schedule adjusts automatically.</p><div id="fixedList"></div></details><button class="secondary" type="button" id="add">+ Add nap</button><details style="margin-top:12px"><summary>Previous days</summary><div id="history" class="small"></div></details></div></div><div class="actions"><button id="calc">Update schedule</button><button class="secondary" id="now">Just woke up now</button><button class="secondary" id="clearFixed">Clear naps</button></div><p id="error" class="error" role="alert"></p></section>
 <section class="card" id="results" aria-live="polite"><h2>Daily schedule</h2><div class="highlight"><div class="eyebrow">Next upcoming nap</div><div class="big" id="next">—</div><div class="sub" id="nextdetail"></div></div><div id="warnings"></div><div id="alternatives" class="alternatives" hidden></div><div class="schedule-head"><strong>Visual timeline</strong><span class="small">Wake-up → bedtime · final wake window enforced</span></div><div class="axis"><span id="axisStart"></span><span id="axisEnd"></span></div><div class="track" id="visual" role="img" aria-label="Nap schedule"></div><div id="markerLegend" class="marker-legend" hidden></div><div class="legend"><span><i class="dot" style="background:#dcebe7"></i>Awake</span><span><i class="dot" style="background:#72b6a4"></i>Suggested nap</span><span><i class="dot" style="background:#d8a958"></i>Planned nap</span><span><i class="dot" style="background:#387f70"></i>Logged nap</span></div><h2 style="margin-top:24px">Schedule details</h2><ol class="timeline" id="timeline"></ol></section><p class="footer">This is a planning aid, not a medical sleep recommendation. Follow your baby's cues and feeding needs. Data stays on each device; no login or sync.</p></main>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), DAY=1440;let fixedTimes=[], logged=[], first=0, day=localDay(), history=[], displayed=null;
@@ -28,7 +29,7 @@ function rollover(){if(day===localDay())return false;if(fixedTimes.length||$("wo
 const tm=s=>/^\d\d:\d\d$/.test(s)&&+s.slice(0,2)<24&&+s.slice(3)<60?+s.slice(0,2)*60+(+s.slice(3)):null;
 const fmt=x=>{let v=((x%DAY)+DAY)%DAY,h=Math.floor(v/60);return `${h%12||12}:${String(v%60).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
 const rng=(a,b)=>`${fmt(a)} – ${fmt(b)}`;
-function save(){try{localStorage.setItem('littleNapSimpleV13',JSON.stringify({day,history,woke:$('woke').value,bed:$('bed').value,wakeMin:$('wakeMin').value,wakeMax:$('wakeMax').value,naplen:$('naplen').value,napFlex:$('napFlex').value,fixedTimes}))}catch(e){}}
+function save(){try{localStorage.setItem('littleNapSimpleV13',JSON.stringify({day,history,woke:$('woke').value,bed:$('bed').value,wakeMin:$('wakeMin').value,wakeMax:$('wakeMax').value,naplen:$('naplen').value,napFlex:$('napFlex').value,progressive:$('progressive').checked,curve:$('curve').value,fixedTimes}))}catch(e){}}
 const expandedNaps=new WeakSet();
 function updateNapSummaries(){
  const planned=fixedTimes.filter(n=>n.type==='planned').length,actual=fixedTimes.length-planned;
@@ -133,6 +134,50 @@ function solve(w,bed,min,max,nl,fixed,relax=0){
   memo.set(key,best);return best;
  }
  return walk(w,0);
+}
+function solveProgressive(w,bed,min,max,nl,fixed,relax,curve,onlyCount=null){
+ let winner=null; const fixedTotal=fixed.reduce((sum,f)=>sum+(f.length??nl),0);
+ const maxCount=Math.floor((bed-w-min-fixedTotal+fixed.length*nl)/(Math.max(15,min-relax)+nl));
+ for(let count=fixed.length;count<=maxCount;count++){
+ if(onlyCount!==null&&count!==onlyCount)continue;
+ const awake=bed-w-fixedTotal-(count-fixed.length)*nl,avg=awake/(count+1);
+ if(awake<(count+1)*min-2*fixed.length*relax||awake>(count+1)*max+2*fixed.length*relax)continue;
+ const exponent=curve==='slow'?2:curve==='fast'?0.5:1;
+ const raw=Array.from({length:count+1},(_,k)=>min+(max-min)*Math.pow(count?k/count:0.5,exponent));
+ let low=-1000,high=1000;for(let j=0;j<40;j++){const shift=(low+high)/2; if(raw.reduce((sum,x)=>sum+Math.max(min,Math.min(max,x+shift)),0)<awake)low=shift;else high=shift;}
+ const prefs=raw.map(x=>Math.max(min,Math.min(max,x+(low+high)/2)));
+ const middle=(min+max)/2, scale=Math.max(1,(max-min)/2),memo=new Map();
+ function walk(t,i,k){
+  const remaining=count-k,available=bed-t,remainingFixed=fixed.slice(i).reduce((sum,f)=>sum+(f.length??nl),0),sleep=remainingFixed+(remaining-(fixed.length-i))*nl;
+  if(remaining<fixed.length-i||available-sleep<(remaining+1)*min-(2*(fixed.length-i)+1)*relax||available-sleep>(remaining+1)*max+(2*(fixed.length-i)+1)*relax)return null;
+  const key=t+'|'+i+'|'+k;if(memo.has(key))return memo.get(key);
+  let best=null;
+  const final=bed-t;
+  if(k===count&&i===fixed.length&&final>=min&&final<=max) best={score:Math.pow((final-prefs[k])/scale,2),events:[]};
+  const recovery=i>0&&t===fixed[i-1].start+(fixed[i-1].length??nl);
+  const lo=t+(recovery?Math.max(15,min-relax):min),hi=Math.min(t+max+(recovery?relax:0),bed-nl);
+  if(k<count&&(lo<=hi || fixed[i])){
+   const next=fixed[i];
+   const evaluate=(start,isFixed)=>{
+    const end=start+(isFixed?(next.length??nl):nl);
+    if(end>bed-min)return;
+    if(next && !isFixed && end>next.start)return;
+    if(isFixed && i+1<fixed.length && end>fixed[i+1].start)return;
+    const tail=walk(end,i+(isFixed?1:0),k+1);if(!tail)return;
+    const cost=1000*Math.max(0,min-(start-t),start-t-max)+Math.pow(((start-t)-prefs[k])/scale,2)+0.08+tail.score;
+    if(!best||cost<best.score)best={score:cost,events:[{start,end,fixed:isFixed},...tail.events]};
+   };
+   // Each optional nap must finish before the next required fixed nap.
+   const optionalHi=next?Math.min(hi,next.start-1-nl):hi;
+   for(let start=lo;start<=optionalHi;start++)evaluate(start,false);
+   if(next&&next.start>=t+Math.max(15,min-relax)&&next.start<=Math.min(t+max+relax,bed-(next.length??nl)))evaluate(next.start,true);
+  }
+  memo.set(key,best);return best;
+ }
+ const result=walk(w,0,0);
+ if(result){const rank=result.score/(count+1)+Math.pow((avg-middle)/scale,2);if(!winner||rank<winner.score)winner={...result,score:rank};}
+ }
+ return winner;
 }
 // When the target bedtime is infeasible, compare two different nap cycles:
 // earlier bedtime following fewer naps versus later bedtime following an extra nap.
@@ -242,10 +287,11 @@ function showAlternatives(options,w,goal,mn,mx,nl){
 }
 function plan(){
  displayed=null;rollover();updateNapSummaries();
+ const progressive=$('progressive').checked,curve=$('curve').value;$('progressSettings').hidden=!progressive;
  let w=tm($('woke').value),b=tm($('bed').value),mn=Number($('wakeMin').value),mx=Number($('wakeMax').value),nl=Number($('naplen').value),flex=Number($('napFlex').value);
  $('error').textContent='';$('warnings').replaceChildren();$('timeline').replaceChildren();$('alternatives').hidden=true;$('alternatives').replaceChildren();
  if(w===null||b===null||!Number.isInteger(mn)||!Number.isInteger(mx)||!Number.isInteger(nl)||mn<15||mx>360||mn>mx||nl<10||nl>300||!Number.isInteger(flex)||flex<0||flex>30||fixedTimes.some(v=>tm(v.start)===null)){
-  save();$('error').textContent=w===null?'Enter the first wake-up to plan today.':fixedTimes.some(v=>tm(v.start)===null)?'Enter a start time for each nap.':'Check inputs: wake windows 15–360 min (minimum ≤ maximum), nap length 10–300 min, flexibility 0–30 min.';$('next').textContent='—';$('nextdetail').textContent='';$('visual').replaceChildren();$('markerLegend').replaceChildren();$('axisStart').textContent='';$('axisEnd').textContent='';return;
+  save();$('error').textContent=w===null?'Enter the last wake-up time to plan.':fixedTimes.some(v=>tm(v.start)===null)?'Enter a start time for each nap.':'Check inputs: wake windows 15–360 min (minimum ≤ maximum), nap length 10–300 min, flexibility 0–30 min.';$('next').textContent='—';$('nextdetail').textContent='';$('visual').replaceChildren();$('markerLegend').replaceChildren();$('axisStart').textContent='';$('axisEnd').textContent='';return;
  }
  first=w;logged=[];const bed=b<=w?b+DAY:b;
  let fixed=[];const fail=msg=>{$('error').textContent=msg;$('next').textContent='—';$('nextdetail').textContent='';$('visual').replaceChildren();$('markerLegend').replaceChildren();$('axisStart').textContent='';$('axisEnd').textContent='';save()};
@@ -256,7 +302,7 @@ function plan(){
  const recoveryLimit=fixed.length?30:0;
  for(const relax of [...new Set([0,recoveryLimit])]){
  for(let len=Math.max(10,nl-flex);len<=Math.min(300,nl+flex);len++){
-  const candidate=solve(w,bed,mn,mx,len,fixed,relax);if(!candidate)continue;
+  const candidate=progressive?solveProgressive(w,bed,mn,mx,len,fixed,relax,curve):solve(w,bed,mn,mx,len,fixed,relax);if(!candidate)continue;
   const score=candidate.score+Math.pow((len-nl)/Math.max(1,flex),2)*2;
   if(score<rank){rank=score;answer={...candidate,len}}
  }
@@ -264,6 +310,7 @@ function plan(){
  }
  $('next').textContent='Finding nearest bedtimes…';$('nextdetail').textContent='Target bedtime is not feasible with your current constraints.';
  const options=findAlternatives(w,bed,mn,mx,nl,flex,fixed,recoveryLimit);
+ if(progressive){for(const kind of ['early','late']){const e=options[kind];if(e){const refined=solveProgressive(w,e.bed,mn,mx,e.len,fixed,recoveryLimit,curve,e.events.length);if(refined)options[kind]={...e,...refined};}}}
  if(options.early||options.late){showAlternatives(options,w,bed,mn,mx,nl)}
  else{
   $('next').textContent='No valid schedule found';$('nextdetail').textContent='No earlier or later bedtime within 24 hours of the last wake-up can meet all the constraints.';
@@ -272,11 +319,11 @@ function plan(){
  }
  save();
 }
-try{const own=JSON.parse(localStorage.getItem('littleNapSimpleV13')||'null');const old=JSON.parse(localStorage.getItem('littleNapSettingsV3')||'null');const saved=own||old;if(saved){for(const id of ['bed','wakeMin','wakeMax','naplen','napFlex'])if(saved[id]!=null)$(id).value=saved[id]}$('woke').value='';if(own){day=own.day;history=own.history||[];fixedTimes=own.fixedTimes||[];$('woke').value=own.woke||''}else{const t=JSON.parse(localStorage.getItem('littleNapTrackerV8')||'null');if(t){history=(t.history||[]).map(h=>({date:h.date,woke:h.first==null?'':clock(h.first),naps:(h.naps||[]).map(n=>({type:'logged',start:clock(n.start),length:n.end-n.start}))}));if(t.date!==day&&t.first!=null)history.unshift({date:t.date,woke:clock(t.first),naps:(t.naps||[]).map(n=>({type:'logged',start:clock(n.start),length:n.end-n.start}))});if(t.date===day&&t.first!=null){$('woke').value=clock(t.first);fixedTimes=(t.naps||[]).map(n=>({type:'logged',start:clock(n.start),length:n.end-n.start}));for(const start of old?.fixedTimes||[]){if(tm(start)>=(t.naps||[]).reduce((m,n)=>Math.max(m,n.end),t.first))fixedTimes.push({type:'planned',start})}}}}}catch(e){}
+try{const own=JSON.parse(localStorage.getItem('littleNapSimpleV13')||'null');const old=JSON.parse(localStorage.getItem('littleNapSettingsV3')||'null');const saved=own||old;if(saved){$('progressive').checked=saved.progressive===true;if(['linear','slow','fast'].includes(saved.curve))$('curve').value=saved.curve;for(const id of ['bed','wakeMin','wakeMax','naplen','napFlex'])if(saved[id]!=null)$(id).value=saved[id]}$('woke').value='';if(own){day=own.day;history=own.history||[];fixedTimes=own.fixedTimes||[];$('woke').value=own.woke||''}else{const t=JSON.parse(localStorage.getItem('littleNapTrackerV8')||'null');if(t){history=(t.history||[]).map(h=>({date:h.date,woke:h.first==null?'':clock(h.first),naps:(h.naps||[]).map(n=>({type:'logged',start:clock(n.start),length:n.end-n.start}))}));if(t.date!==day&&t.first!=null)history.unshift({date:t.date,woke:clock(t.first),naps:(t.naps||[]).map(n=>({type:'logged',start:clock(n.start),length:n.end-n.start}))});if(t.date===day&&t.first!=null){$('woke').value=clock(t.first);fixedTimes=(t.naps||[]).map(n=>({type:'logged',start:clock(n.start),length:n.end-n.start}));for(const start of old?.fixedTimes||[]){if(tm(start)>=(t.naps||[]).reduce((m,n)=>Math.max(m,n.end),t.first))fixedTimes.push({type:'planned',start})}}}}}catch(e){}
 rollover();renderFixed();$('add').onclick=()=>{rollover();const entry={type:'planned',start:'',length:$('naplen').value};fixedTimes.push(entry);expandedNaps.add(entry);$('napSection').open=true;renderFixed();plan();$('fixedList').lastElementChild?.querySelector('input')?.focus()};
 $('clearFixed').onclick=()=>{rollover();if(fixedTimes.length&&!confirm('Clear all planned and logged naps for today?'))return;fixedTimes=[];renderFixed();plan()};$('calc').onclick=plan;
-$('now').onclick=()=>{rollover();if(fixedTimes.some(n=>n.type==='logged')){$('error').textContent='Keep the first wake-up unchanged when naps are logged; add the completed nap instead.';return}const d=new Date();$('woke').value=clock(d.getHours()*60+d.getMinutes());plan()};
-for(const id of ['woke','bed','wakeMin','wakeMax','naplen','napFlex'])$(id).addEventListener('change',plan);
+$('now').onclick=()=>{rollover();if(fixedTimes.some(n=>n.type==='logged')){$('error').textContent='When logging naps, keep the wake-up before the first logged nap; add the completed nap instead.';return}const d=new Date();$('woke').value=clock(d.getHours()*60+d.getMinutes());plan()};
+for(const id of ['woke','bed','wakeMin','wakeMax','naplen','napFlex','progressive','curve'])$(id).addEventListener('change',plan);
 function tick(){if(rollover())plan();else refreshClock()}
 window.addEventListener('focus',tick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});setInterval(tick,15000);
 plan();
